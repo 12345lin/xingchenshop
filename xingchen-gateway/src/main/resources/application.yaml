@@ -1,0 +1,14 @@
+server:
+  port: 8080
+hm:
+  jwt:
+    location: classpath:xingchen.jks
+    alias: xingchen
+    password: xingchen123
+    tokenTTL: 30m
+  auth:
+    excludePaths:
+      - /search/**
+      - /users/login
+      - /items/**
+      - /hi
