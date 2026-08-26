@@ -1,0 +1,3 @@
+com.wmm.common.config.MyBatisConfig
+com.wmm.common.config.MvcConfig
+com.wmm.common.config.JsonConfig

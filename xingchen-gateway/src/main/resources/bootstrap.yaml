@@ -8,10 +8,36 @@ spring:
       server-addr: 192.168.63.129:8848
       discovery:
         server-addr: 192.168.63.129:8848
-      config:
-        server-addr: 192.168.63.129:8848
-        file-extension: yaml
-        shared-configs:
-          - data-id: shared-jdbc.yaml
-          - data-id: shared-log.yaml
-          - data-id: shared-swagger.yaml
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/users/**
+        - id: item-service
+          uri: lb://item-service
+          predicates:
+            - Path=/items/**
+        - id: item-search-service
+          uri: lb://item-service
+          predicates:
+            - Path=/search/**
+        - id: cart-service
+          uri: lb://cart-service
+          predicates:
+            - Path=/carts/**
+        - id: trade-service
+          uri: lb://trade-service
+          predicates:
+            - Path=/orders/**
+        - id: pay-service
+          uri: lb://pay-service
+          predicates:
+            - Path=/pay-orders/**
+        - id: idempotent-token
+          uri: lb://user-service
+          predicates:
+            - Path=/idempotent/**

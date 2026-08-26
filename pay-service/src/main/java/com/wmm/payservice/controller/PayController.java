@@ -25,7 +25,7 @@ public class PayController {
 
     @ApiOperation("生成支付单")
     @PostMapping
-    public String applyPayOrder(@RequestBody PayApplyDTO applyDTO){
+    public Long applyPayOrder(@RequestBody PayApplyDTO applyDTO){
         if(!PayType.BALANCE.equalsValue(applyDTO.getPayType())){
             throw new BizIllegalException("抱歉，目前只支持余额支付");
         }

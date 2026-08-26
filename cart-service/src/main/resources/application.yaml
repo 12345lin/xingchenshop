@@ -3,61 +3,59 @@ server:
 spring:
   application:
     name: cart-service
+  profiles:
+    active: local
+  datasource:
+    url: jdbc:mysql://${xc.db.host}:3306/xingchen?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: ${xc.db.pw}
   cloud:
+    nacos:
+      server-addr: 192.168.63.129:8848
     sentinel:
       transport:
         dashboard: localhost:8090
       http-method-specify: true #是否设置请求方法作为资源名称
-#  profiles:
-#    active: local
-#  datasource:
-#    url: jdbc:mysql://${xc.db.host}:3306/xingchen-cart?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-#    driver-class-name: com.mysql.cj.jdbc.Driver
-#    username: root
-#    password: ${xc.db.pw}
-#  cloud:
-#    nacos:
-#      server-addr: 192.168.63.129:8848
-#mybatis-plus:
-#  configuration:
-#    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
-#  global-config:
-#    db-config:
-#      update-strategy: not_null
-#      id-type: auto
-#logging:
-#  level:
-#    com.wmm.cartservice: debug
-#  pattern:
-#    dateformat: HH:mm:ss:SSS
-#  file:
-#    path: "logs/${spring.application.name}"
-#knife4j:
-#  enable: true
-#  openapi:
-#    title: 黑马商城接口文档
-#    description: "黑马商城购物车接口文档"
-#    email: wmm@xingchen.com
-#    concat: wmm
-#    url: https://github.com/12345lin
-#    version: v1.0.0
-#    group:
-#      default:
-#        group-name: default
-#        api-rule: package
-#        api-rule-resources:
-#          - com.wmm.cartservice.controller
-## keytool -genkeypair -alias xingchen -keyalg RSA -keypass xingchen123 -keystore xingchen.jks -storepass xingchen123
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      update-strategy: not_null
+      id-type: auto
+logging:
+  level:
+    com.wmm.cartservice: debug
+  pattern:
+    dateformat: HH:mm:ss:SSS
+  file:
+    path: "logs/${spring.application.name}"
+knife4j:
+  enable: true
+  openapi:
+    title: 星辰商城购物车接口文档
+    description: "星辰商城购物车接口文档"
+    email: wmm@xingchen.com
+    concat: wmm
+    url: https://github.com/12345lin
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.wmm.cartservice.controller
 feign:
   okhttp:
     enabled: true # 开启OKHttp功能
   sentinel:
     enabled: true
-
 hm:
+  cart:
+    max-items: 10 # 购物车商品数量上限
+xc:
   db:
-    database: xingchen-cart
-  swagger:
-    title: “黑马商城购物车接口文档"
-    package: com.wmm.cart.controller
-
+    host: localhost
+    pw: 123456
+    database: xingchen

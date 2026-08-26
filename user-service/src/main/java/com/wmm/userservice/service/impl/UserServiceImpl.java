@@ -67,6 +67,20 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     }
 
     @Override
+    public UserLoginVO me() {
+        Long userId = UserContext.getUser();
+        User user = getById(userId);
+        if (user == null) {
+            throw new BadRequestException("用户不存在");
+        }
+        UserLoginVO vo = new UserLoginVO();
+        vo.setUserId(user.getId());
+        vo.setUsername(user.getUsername());
+        vo.setBalance(user.getBalance());
+        return vo;
+    }
+
+    @Override
     public void deductMoney(String pw, Integer totalFee) {
         log.info("开始扣款");
         // 1.校验密码
@@ -76,11 +90,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             throw new BizIllegalException("用户密码错误");
         }
 
-        // 2.尝试扣款
-        try {
-            baseMapper.updateMoney(UserContext.getUser(), totalFee);
-        } catch (Exception e) {
-            throw new RuntimeException("扣款失败，可能是余额不足！", e);
+        // 2.尝试扣款（SQL 带 balance >= totalFee 条件，余额不足时影响行数为 0）
+        int rows = baseMapper.updateMoney(UserContext.getUser(), totalFee);
+        if (rows <= 0) {
+            throw new BizIllegalException("余额不足，请先充值");
         }
         log.info("扣款成功");
     }

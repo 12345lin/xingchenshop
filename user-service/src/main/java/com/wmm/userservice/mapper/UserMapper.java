@@ -15,6 +15,9 @@ import org.apache.ibatis.annotations.Update;
  * @since 2023-05-05
  */
 public interface UserMapper extends BaseMapper<User> {
-    @Update("update user set balance = balance - ${totalFee} where id = #{userId}")
-    void updateMoney(@Param("userId") Long userId, @Param("totalFee") Integer totalFee);
+    /**
+     * 扣减余额（余额不足时影响行数为0，业务层据此抛异常）
+     */
+    @Update("update user set balance = balance - #{totalFee} where id = #{userId} and balance >= #{totalFee}")
+    int updateMoney(@Param("userId") Long userId, @Param("totalFee") Integer totalFee);
 }

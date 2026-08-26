@@ -6,7 +6,7 @@ spring:
   profiles:
     active: local
   datasource:
-    url: jdbc:mysql://${xc.db.host}:3306/xingchen-item?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://${xc.db.host}:3306/xingchen?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: ${xc.db.pw}

@@ -18,5 +18,7 @@ public interface IUserService extends IService<User> {
 
     UserLoginVO login(LoginFormDTO loginFormDTO);
 
+    UserLoginVO me();
+
     void deductMoney(String pw, Integer totalFee);
 }

@@ -6,29 +6,12 @@
         <groupId>com.wmm</groupId>
         <artifactId>xingchen-shop</artifactId>
         <version>1.0.0</version>
-        <relativePath>../pom.xml</relativePath> <!-- lookup parent from repository -->
+        <relativePath>../pom.xml</relativePath>
     </parent>
-    <groupId>com.wmm</groupId>
     <artifactId>pay-service</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
     <name>pay-service</name>
     <description>pay-service</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
-    <properties>
-        <java.version>17</java.version>
-    </properties>
+
     <dependencies>
         <!--common-->
         <dependency>
@@ -45,11 +28,6 @@
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-crypto</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.security</groupId>
-            <artifactId>spring-security-rsa</artifactId>
-            <version>1.0.9.RELEASE</version>
         </dependency>
         <!--数据库-->
         <dependency>

@@ -16,7 +16,7 @@ import com.wmm.payservice.domain.po.PayOrder;
  */
 public interface IPayOrderService extends IService<PayOrder> {
 
-    String applyPayOrder(PayApplyDTO applyDTO);
+    Long applyPayOrder(PayApplyDTO applyDTO);
 
     void tryPayOrderByBalance(PayOrderFormDTO payOrderFormDTO);
 }

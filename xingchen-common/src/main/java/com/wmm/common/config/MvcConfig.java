@@ -15,6 +15,8 @@ public class MvcConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new UserInfoInterceptor());
-        registry.addInterceptor(new IdempotentInterceptor());
+        // 幂等拦截器基于单机内存，微服务下跨服务 token 不同步，暂时禁用
+        // 如需防重复提交，后续改为 Redis 实现
+        // registry.addInterceptor(new IdempotentInterceptor());
     }
 }

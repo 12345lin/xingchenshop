@@ -37,11 +37,11 @@ public class PayOrderServiceImpl extends ServiceImpl<PayOrderMapper, PayOrder> i
     private final OrderClient orderClient;
 
     @Override
-    public String applyPayOrder(PayApplyDTO applyDTO) {
+    public Long applyPayOrder(PayApplyDTO applyDTO) {
         // 1.幂等性校验
         PayOrder payOrder = checkIdempotent(applyDTO);
-        // 2.返回结果
-        return payOrder.getId().toString();
+        // 2.返回结果（返回 Long，配合全局 Long→String 序列化，前端拿到字符串不丢精度）
+        return payOrder.getId();
     }
 
     @Override
@@ -49,6 +49,9 @@ public class PayOrderServiceImpl extends ServiceImpl<PayOrderMapper, PayOrder> i
     public void tryPayOrderByBalance(PayOrderFormDTO payOrderFormDTO) {
         // 1.查询支付单
         PayOrder po = getById(payOrderFormDTO.getId());
+        if (po == null) {
+            throw new BizIllegalException("支付单不存在，请重新下单");
+        }
         // 2.判断状态
         if(!PayStatus.WAIT_BUYER_PAY.equalsValue(po.getStatus())){
             // 订单不是未支付，状态异常
